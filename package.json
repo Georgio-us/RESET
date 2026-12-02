@@ -15,7 +15,9 @@
     "build:services": "node scripts/build-services.mjs",
     "build:covers": "node scripts/build-case-covers.mjs",
     "build:staged-services": "node scripts/build-staged-services.mjs",
-    "check:seo-queue": "node scripts/seo-release-queue.mjs"
+    "check:seo-queue": "node scripts/seo-release-queue.mjs",
+    "build:sitemaps": "node scripts/generate-sitemap.mjs && node scripts/generate-html-sitemap.mjs",
+    "prestart": "npm run build:sitemaps"
   },
   "engines": {
     "node": ">=20"

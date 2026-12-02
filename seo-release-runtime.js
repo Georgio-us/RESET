@@ -27,9 +27,18 @@ export function scheduledRoute(queue, pathname, now = new Date()) {
 }
 
 export function scheduledSitemap(queue, staticXml, now = new Date()) {
-  const extra = activeBatches(queue, now).flatMap(batch => queue.locales.map(locale =>
-    `  <url><loc>${origin}${routeFor(batch, locale, batch.targetSlug)}</loc></url>`));
-  return staticXml.replace('</urlset>', `${extra.join('\n')}${extra.length ? '\n' : ''}</urlset>`);
+  const active = activeBatches(queue, now);
+  if (!active.length) return staticXml;
+  const urls = new Set([...staticXml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url));
+  for (const batch of active) {
+    for (const locale of queue.locales) {
+      urls.delete(origin + routeFor(batch, locale, batch.sourceSlug));
+      urls.add(origin + routeFor(batch, locale, batch.targetSlug));
+    }
+  }
+  const entries = [...urls].sort().map(url => `  <url><loc>${url}</loc></url>`);
+  return staticXml.replace(/<urlset([^>]*)>[\s\S]*<\/urlset>/,
+    (_, attributes) => `<urlset${attributes}>\n${entries.join('\n')}\n</urlset>`);
 }
 
 export function scheduledHtml(queue, html, locale, now = new Date()) {
@@ -53,12 +62,13 @@ export function scheduledHtml(queue, html, locale, now = new Date()) {
   }
   if (!locale || !html.includes('<title>') || !html.includes('</main>')) return result;
   if (!html.includes('<h1>') || !html.includes('section-cards')) return result;
-  const links = active.map(batch => {
+  const links = active.flatMap(batch => {
     const path = routeFor(batch, locale, batch.targetSlug);
     const label = batch.labels?.[locale];
-    return `<li><a href="${path}">${label}</a></li>`;
+    if (result.includes(`href="${path}"`)) return [];
+    return [`<li><a href="${path}">${label}</a></li>`];
   });
-  if (html.includes(`<link rel="canonical" href="${origin}/${locale}/sitemap.html"`)) {
+  if (links.length && html.includes(`<link rel="canonical" href="${origin}/${locale}/sitemap.html"`)) {
     result = result.replace('</main>', `<section class="section-cards"><h2>${{
       ru: 'Новые материалы', uk: 'Нові матеріали', en: 'New pages', es: 'Nuevas páginas',
     }[locale]}</h2><ul>${links.join('')}</ul></section></main>`);
