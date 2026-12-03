@@ -1,54 +1,114 @@
-
-/* Mobile-first buying path for the Russian homepage pilot. Desktop is unchanged. */
+/* Mobile-first buying path and reading rhythm for the Russian homepage. */
 .reset-mobile-offers { display: none; }
+
 @media (max-width: 700px) {
-  .home-dev:lang(ru) .dev-hero-grid { padding-top: 24px; gap: 24px; }
-  .home-dev:lang(ru) .dev-hero-copy > .dev-label { margin-bottom: 12px; }
-  .home-dev:lang(ru) .dev-hero-copy .dev-lead { margin-top: 14px; line-height: 1.5; }
-  .home-dev:lang(ru) .hero-actions { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 18px; }
+  .home-dev:lang(ru) :is(.dev-wrap, .reset-header-inner) {
+    --reset-mobile-gutter: clamp(18px, 5.65vw, 32px);
+    width: calc(100% - var(--reset-mobile-gutter) * 2);
+    margin-inline: auto;
+  }
+  .home-dev:lang(ru) .dev-hero-grid { padding-block: 36px 46px; gap: 48px; }
+  .home-dev:lang(ru) .dev-hero-copy > .dev-label {
+    margin: 0 0 16px;
+    font-size: 12px !important;
+    line-height: 1.4;
+    letter-spacing: .07em;
+  }
+  .home-dev:lang(ru) .dev-hero-copy #hero-title {
+    font-size: clamp(32px, 9.8vw, 58px) !important;
+    line-height: 1.01 !important;
+    letter-spacing: -.048em;
+  }
+  .home-dev:lang(ru) .dev-hero-copy .dev-lead {
+    max-width: 32ch;
+    margin: 20px 0 0;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .home-dev:lang(ru) .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .home-dev:lang(ru) .hero-actions > .dev-button {
+    --font-control: 17px;
+    width: calc(100% - 6px);
+    min-height: 56px !important;
+    padding: 14px 18px;
+    font-size: 17px !important;
+    line-height: 1.35;
+  }
   body[data-reset-ui].home-dev:lang(ru) .hero-actions > a.dev-text-link { display: none; }
   .home-dev:lang(ru) .reset-mobile-offers {
     display: grid;
-    gap: 4px;
-    margin-top: 12px;
+    gap: 10px;
+    margin-top: 30px;
   }
-  .reset-mobile-offers p { margin: 0 0 3px; color: var(--color-on-dark-muted, #b8cad5); font-size: 13px; }
+  .reset-mobile-offers p {
+    margin: 0 0 3px;
+    color: var(--color-on-dark-muted, #b8cad5);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
   .reset-mobile-offers a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    min-height: 44px;
-    padding: 7px 12px;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 15px;
     border: 1px solid var(--color-line-dark, #456070);
     color: var(--color-on-dark);
-    font-size: 14px;
-    line-height: 1.25;
+    font-size: 17px;
+    line-height: 1.35;
     text-decoration: none;
   }
-  .reset-mobile-offers-more { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  .reset-mobile-offers-more a { padding-inline: 0; border: 0; text-decoration: underline; text-underline-offset: 4px; }
-  .reset-mobile-offers .reset-icon { width: 14px; height: 14px; flex: none; }
+  .reset-mobile-offers-more { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .reset-mobile-offers-more a {
+    min-height: 44px;
+    padding: 6px 0;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .reset-mobile-offers .reset-icon { width: 16px; height: 16px; flex: none; }
 
-  .home-dev:lang(ru) .reset-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 16px; }
-  .home-dev:lang(ru) .reset-dialog h2 { margin: 4px 44px 8px 0; }
-  .home-dev:lang(ru) .reset-dialog > p { margin: 0; font-size: 14px; line-height: 1.4; }
+  .home-dev:lang(ru) .hero-directions { display: none; }
+  .home-dev:lang(ru) .dev-feature-copy .hero-project-desc { font-size: 16px; line-height: 1.55; }
+  .home-dev:lang(ru) .dev-feature-copy a { font-size: 16px; padding-block: 10px; }
+  .home-dev:lang(ru) :is(.dev-method, .dev-portfolio, .navigator-compact, .services-section, .experience-section.experience-section-light, .testimonials-section, .journal-section, .diagnostic-section) {
+    padding-block: clamp(62px, 16vw, 88px);
+  }
+  .home-dev:lang(ru) :is(.dev-steps p, .dev-work-copy > p:last-child, .dev-portfolio .dev-section-head > p:last-child, .navigator-compact .navigator-head > p, .navigator-panel p, .services-section article p, .experience-section article p, .testimonials-section blockquote, .journal-section article p, .diagnostic-intro > p) {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .home-dev:lang(ru) .dev-work-grid { row-gap: 38px; }
+
+  .home-dev:lang(ru) .reset-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 20px;
+  }
+  .home-dev:lang(ru) .reset-dialog h2 {
+    margin: 4px 38px 10px 0;
+    font-size: clamp(25px, 7vw, 31px) !important;
+  }
+  .home-dev:lang(ru) .reset-dialog > p { margin: 0; font-size: 16px; line-height: 1.45; }
   .home-dev:lang(ru) .reset-dialog .reset-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 8px;
-    padding: 12px 0 4px;
+    gap: 14px 10px;
+    padding: 16px 0 6px;
   }
   .home-dev:lang(ru) .reset-dialog .reset-form > label:has(:is([name="contactMethod"], [name="contact"])) { grid-column: 1 / -1; }
   .home-dev:lang(ru) .reset-dialog .reset-form :is(input:not([type="checkbox"]):not([type="hidden"]), select, textarea) {
-    min-height: 44px;
-    margin-top: 4px;
-    padding: 8px;
+    min-height: 46px;
+    margin-top: 5px;
+    padding-block: 8px;
+    padding-left: 10px;
+    font-size: 16px;
   }
-  .home-dev:lang(ru) .reset-dialog .reset-form textarea { min-height: 64px; height: 68px; }
-}
-
-@media (max-width: 360px) {
-  .home-dev:lang(ru) .reset-dialog h2 { font-size: 23px !important; }
-  .home-dev:lang(ru) .reset-dialog .reset-form { row-gap: 8px; }
-  .home-dev:lang(ru) .reset-dialog .reset-form textarea { min-height: 56px; height: 56px; }
+  .home-dev:lang(ru) .reset-dialog .reset-form textarea { min-height: 72px; height: 72px; }
 }
