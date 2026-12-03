@@ -1,0 +1,54 @@
+
+/* Mobile-first buying path for the Russian homepage pilot. Desktop is unchanged. */
+.reset-mobile-offers { display: none; }
+@media (max-width: 700px) {
+  .home-dev:lang(ru) .dev-hero-grid { padding-top: 24px; gap: 24px; }
+  .home-dev:lang(ru) .dev-hero-copy > .dev-label { margin-bottom: 12px; }
+  .home-dev:lang(ru) .dev-hero-copy .dev-lead { margin-top: 14px; line-height: 1.5; }
+  .home-dev:lang(ru) .hero-actions { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 18px; }
+  body[data-reset-ui].home-dev:lang(ru) .hero-actions > a.dev-text-link { display: none; }
+  .home-dev:lang(ru) .reset-mobile-offers {
+    display: grid;
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .reset-mobile-offers p { margin: 0 0 3px; color: var(--color-on-dark-muted, #b8cad5); font-size: 13px; }
+  .reset-mobile-offers a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 7px 12px;
+    border: 1px solid var(--color-line-dark, #456070);
+    color: var(--color-on-dark);
+    font-size: 14px;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .reset-mobile-offers-more { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .reset-mobile-offers-more a { padding-inline: 0; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+  .reset-mobile-offers .reset-icon { width: 14px; height: 14px; flex: none; }
+
+  .home-dev:lang(ru) .reset-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 16px; }
+  .home-dev:lang(ru) .reset-dialog h2 { margin: 4px 44px 8px 0; }
+  .home-dev:lang(ru) .reset-dialog > p { margin: 0; font-size: 14px; line-height: 1.4; }
+  .home-dev:lang(ru) .reset-dialog .reset-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+    padding: 12px 0 4px;
+  }
+  .home-dev:lang(ru) .reset-dialog .reset-form > label:has(:is([name="contactMethod"], [name="contact"])) { grid-column: 1 / -1; }
+  .home-dev:lang(ru) .reset-dialog .reset-form :is(input:not([type="checkbox"]):not([type="hidden"]), select, textarea) {
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 8px;
+  }
+  .home-dev:lang(ru) .reset-dialog .reset-form textarea { min-height: 64px; height: 68px; }
+}
+
+@media (max-width: 360px) {
+  .home-dev:lang(ru) .reset-dialog h2 { font-size: 23px !important; }
+  .home-dev:lang(ru) .reset-dialog .reset-form { row-gap: 8px; }
+  .home-dev:lang(ru) .reset-dialog .reset-form textarea { min-height: 56px; height: 56px; }
+}
